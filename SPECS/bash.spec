@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 2%{?dist}
+Release: 5%{?dist}
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -114,6 +114,7 @@ Patch125: bash-4.2-size_type.patch
 
 # 903833, Fix missing close(), fixes fd leaks
 Patch126: bash-4.2-missing_closes.patch
+Patch127: bash-4.1-trap.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -216,6 +217,7 @@ This package contains documentation files for %{name}.
 %patch124 -p1 -b .signal
 %patch125 -p1 -b .size_type
 %patch126 -p1 -b .missing_closes
+%patch127 -p1 -b .trap
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -408,6 +410,15 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.2.45-5
+- Mass rebuild 2014-01-24
+
+* Fri Jan 24 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-4
+- Backport a patch from #964687 (resolves #1034915)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.2.45-3
+- Mass rebuild 2013-12-27
+
 * Fri Aug 09 2013 Roman Rakus <rrakus@redhat.com> - 4.2.45-2
 - Added suggestion to .bashrc how to disable autopaging in systemctl
   Resolves: #978841
