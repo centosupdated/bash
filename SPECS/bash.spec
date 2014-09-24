@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 5%{?dist}
+Release: 5%{?dist}.2
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -116,6 +116,9 @@ Patch125: bash-4.2-size_type.patch
 Patch126: bash-4.2-missing_closes.patch
 Patch127: bash-4.1-trap.patch
 
+# 1141647
+Patch128: bash-4.2-env-inject.patch
+
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
 BuildRequires: autoconf, gettext
@@ -218,6 +221,7 @@ This package contains documentation files for %{name}.
 %patch125 -p1 -b .size_type
 %patch126 -p1 -b .missing_closes
 %patch127 -p1 -b .trap
+%patch128 -p0 -b .inject
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -410,6 +414,14 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Mon Sep 15 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-5.2
+- Fix-up the patch
+  Related: #1141647
+
+* Mon Sep 15 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-5.1
+- Check for fishy environment
+  Resolves: #1141647
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.2.45-5
 - Mass rebuild 2014-01-24
 
