@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 5%{?dist}.2
+Release: 5%{?dist}.4
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -119,6 +119,12 @@ Patch127: bash-4.1-trap.patch
 # 1141647
 Patch128: bash-4.2-env-inject.patch
 
+# 1146324 - cve-2014-7169
+
+Patch135: bash-4.2-cve-2014-7169-0.patch
+Patch136: bash-4.2-cve-2014-7169-1.patch
+Patch137: bash-4.2-cve-2014-7169-2.patch
+
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
 BuildRequires: autoconf, gettext
@@ -222,6 +228,10 @@ This package contains documentation files for %{name}.
 %patch126 -p1 -b .missing_closes
 %patch127 -p1 -b .trap
 %patch128 -p0 -b .inject
+%patch135 -p0 -b .7169-0
+%patch136 -p0 -b .7169-1
+%patch137 -p0 -b .7169-2
+
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -414,6 +424,14 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Thu Sep 25 2014  Ondrej Oprala <ooprala@redhat.com> - 4.2.45-5.4
+- CVE-2014-7169
+  Resolves: #1146324
+
+* Thu Sep 25 2014 Ondrej Oprala <ooprala@redhat.com> - 4.2.45-5.3
+- amend patch to match upstream's
+  Related: #1146324
+
 * Mon Sep 15 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-5.2
 - Fix-up the patch
   Related: #1141647
