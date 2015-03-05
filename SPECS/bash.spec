@@ -1,12 +1,12 @@
 #% define beta_tag rc2
-%define patchleveltag .45
+%define patchleveltag .46
 %define baseversion 4.2
 %bcond_without tests
 
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 5%{?dist}.4
+Release: 12%{?dist}
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -65,6 +65,10 @@ Patch042: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-042
 Patch043: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-043
 Patch044: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-044
 Patch045: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-045
+Patch046: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-046
+#1175647 - shellshock related parser bugs
+Patch052: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-052
+Patch053: ftp://ftp.gnu.org/pub/gnu/bash/bash-4.2-patches/bash42-053
 
 # Other patches
 Patch101: bash-2.02-security.patch
@@ -116,8 +120,26 @@ Patch125: bash-4.2-size_type.patch
 Patch126: bash-4.2-missing_closes.patch
 Patch127: bash-4.1-trap.patch
 
-# 1141647
-Patch128: bash-4.2-env-inject.patch
+# 1112709 - mention ulimit -c and -f POSIX block size
+Patch128: bash-4.2-man-ulimit.patch
+
+# 1116301 - inhibit brace expansion in some cases
+Patch129: bash-4.2-brace-expand.patch
+
+# 1102813 - fix bash visual mode
+Patch130: bash-4.2-noecho.patch
+
+# 1126370 - provide a better description for some bash builtins
+Patch131: bash-4.2-manpage.patch
+
+# 1126396 - prevent bash from hanging with certain history settings
+Patch132: bash-4.2-history-hang.patch
+
+# 1126401 - properly document extglob behaviour
+Patch133: bash-4.2-extglob-man.patch
+
+# 1141648 - properly document extglob behaviour
+Patch134: bash-4.2-env-inject.patch
 
 # 1146324 - cve-2014-7169
 
@@ -198,6 +220,7 @@ This package contains documentation files for %{name}.
 %patch043 -p0 -b .043
 %patch044 -p0 -b .044
 %patch045 -p0 -b .045
+%patch046 -p0 -b .046
 
 # Other patches
 %patch101 -p1 -b .security
@@ -227,11 +250,18 @@ This package contains documentation files for %{name}.
 %patch125 -p1 -b .size_type
 %patch126 -p1 -b .missing_closes
 %patch127 -p1 -b .trap
-%patch128 -p0 -b .inject
+%patch128 -p1 -b .ulimit
+%patch129 -p1 -b .expand
+%patch130 -p1 -b .noecho
+%patch131 -p1 -b .manpage
+%patch132 -p1 -b .hang
+%patch133 -p1 -b .man
+%patch134 -p0 -b .inject
 %patch135 -p0 -b .7169-0
 %patch136 -p0 -b .7169-1
 %patch137 -p0 -b .7169-2
-
+%patch052 -p0 -b .052
+%patch053 -p0 -b .053
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -424,21 +454,54 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
-* Thu Sep 25 2014  Ondrej Oprala <ooprala@redhat.com> - 4.2.45-5.4
+* Sun Jan 11 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-12
+- Shellshock related parser bugs - patches
+  Related: #1175647
+
+* Thu Jan 08 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-11
+- Shellshock related parser bugs (actually upstream patches 52 and 53)
+  Resolves: #1175647
+
+* Fri Sep 26 2014 Michal Hlavinka <mhlavink@redhat.com> - 4.2.46-10
 - CVE-2014-7169
-  Resolves: #1146324
+  Resolves: #1146325
+- amend #1146324 patch to match upstream's
 
-* Thu Sep 25 2014 Ondrej Oprala <ooprala@redhat.com> - 4.2.45-5.3
-- amend patch to match upstream's
-  Related: #1146324
+* Mon Sep 15 2014  Ondrej Oprala <ooprala@redhat.com> - 4.2.46-9
+- fix-up the patch
+  Related: #1141648
 
-* Mon Sep 15 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-5.2
-- Fix-up the patch
-  Related: #1141647
+* Mon Sep 15 2014  Ondrej Oprala <ooprala@redhat.com> - 4.2.46-8
+- check for fishy environment
+  Resolves: #1141648
 
-* Mon Sep 15 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.45-5.1
-- Check for fishy environment
-  Resolves: #1141647
+* Mon Aug 04 2014 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-7
+- Properly document extglob behaviour
+  Resolves: #1126401
+
+* Mon Aug 04 2014 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-6
+- Prevent bash from hanging with certain history settings
+  Resolves: #1126396
+
+* Mon Aug 04 2014 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-5
+- Document continue, break and suspend
+  Resolves: #1126370
+
+* Wed Jul 24 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.46-4
+- Fix bash visual mode
+  Resolves: #1102813
+
+* Tue Jul 22 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.46-3
+- Inhibit brace expansion in some cases
+  Resolves: #1116301
+
+* Mon Jul 21 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.46-2
+- Mention ulimit -c and -f block size in POSIX mode
+  Resolves: #1112709
+
+* Thu Jun 18 2014 Ondrej Oprala <ooprala@redhat.com - 4.2.46-1
+- Patchlevel 46
+  Resolves: #1073683
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.2.45-5
 - Mass rebuild 2014-01-24
