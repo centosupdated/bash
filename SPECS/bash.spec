@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 12%{?dist}
+Release: 19%{?dist}
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -147,6 +147,21 @@ Patch135: bash-4.2-cve-2014-7169-0.patch
 Patch136: bash-4.2-cve-2014-7169-1.patch
 Patch137: bash-4.2-cve-2014-7169-2.patch
 
+#1172214 - Bash leaks memory when doing a pattern-substitution
+Patch138: bash-4.2-double-alloc.patch
+
+#1196566 - IFS incorrectly splitting herestrings
+Patch139: bash-4.2-ifs-in-temp-env.patch
+
+#1165793
+Patch140: bash-4.2-check-debugger.patch
+
+#1212775
+Patch141: bash-4.2-case-in-command-subst.patch
+
+#1237213 - export when fnname contains hyphens
+Patch142: bash-4.2-enable-hyphened-fn-export.patch
+
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
 BuildRequires: autoconf, gettext
@@ -262,6 +277,11 @@ This package contains documentation files for %{name}.
 %patch137 -p0 -b .7169-2
 %patch052 -p0 -b .052
 %patch053 -p0 -b .053
+%patch138 -p1 -b .double-alloc
+%patch139 -p1 -b .temp-env
+%patch140 -p1 -b .check-debugger
+%patch141 -p1 -b .command-subst
+%patch142 -p0 -b .export
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -454,6 +474,34 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Wed Jul 08 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-19
+- Add a necessary declaration to common.h
+  Related: #1165793
+
+* Tue Jul 07 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-18
+- Allow importing exported functions with hyphens
+  Resolves: #1237213
+
+* Mon May 18 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-17
+- Make sure a case statement works in command subst
+  Resolves: #1212775
+
+* Fri May 15 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-16
+- Emit warning when --debugger option is used and no debugger is installed
+  Resolves: #1165793
+
+* Thu May 14 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-15
+- Add a CI configfile
+  Related: #1165793
+
+* Mon Apr 27 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-14
+- IFS incorrectly splitting herestrings
+  Resolves: #1196566
+
+* Mon Apr 27 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-13
+- PatternSub code allocates twice
+  Resolves: #1172214
+
 * Sun Jan 11 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-12
 - Shellshock related parser bugs - patches
   Related: #1175647
