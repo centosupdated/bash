@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 20%{?dist}
+Release: 21%{?dist}
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -162,8 +162,11 @@ Patch141: bash-4.2-case-in-command-subst.patch
 #1237213 - export when fnname contains hyphens
 Patch142: bash-4.2-enable-hyphened-fn-export.patch
 
-#1355771
+#1326302
 Patch143: fix-shopt-lastpipe-mode-crash.patch
+
+#1384521
+Patch144: bash-4.3-trapped-signals.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -286,6 +289,7 @@ This package contains documentation files for %{name}.
 %patch141 -p1 -b .command-subst
 %patch142 -p0 -b .export
 %patch143 -p1 -b .fix-shopt-lastpipe-mode
+%patch144 -p1 -b .trapped-signals
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -478,9 +482,13 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Wed Oct 12 2016 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-21
+- Fix a crash in trap signal handling
+  Resolves: #1384521
+
 * Tue Jul 12 2016 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-20
 - Fix a crash when lastpipe mode is enabled
-  Resolves: #1355771
+  Resolves: #1326302
 
 * Wed Jul 08 2015 Ondrej Oprala <ooprala@redhat.com> - 4.2.46-19
 - Add a necessary declaration to common.h
