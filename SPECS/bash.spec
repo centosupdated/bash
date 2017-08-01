@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 21%{?dist}
+Release: 28%{?dist}
 Group: System Environment/Shells
 License: GPLv3+
 Url: http://www.gnu.org/software/bash
@@ -165,8 +165,29 @@ Patch142: bash-4.2-enable-hyphened-fn-export.patch
 #1326302
 Patch143: fix-shopt-lastpipe-mode-crash.patch
 
-#1384521
+#1372806
 Patch144: bash-4.3-trapped-signals.patch
+
+#1403255
+Patch145: bash-4.4-param-expansion.patch
+
+#1377496
+Patch146: bash-4.4-pipeline-pgrp.patch
+
+#1267478
+Patch147: bash-4.2-missing-opt-cd.patch
+
+#1264101 - Plug a leak related to compound assignments
+Patch148: bash-4.2-leak-compound.patch
+
+#1379237
+Patch149: bash-4.3-cve-2016-0634.patch
+
+#1426026
+Patch150: bash-4.3-cve-2016-7543.patch
+
+#1429838
+Patch151: bash-cve-2016-9401.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -290,6 +311,13 @@ This package contains documentation files for %{name}.
 %patch142 -p0 -b .export
 %patch143 -p1 -b .fix-shopt-lastpipe-mode
 %patch144 -p1 -b .trapped-signals
+%patch145 -p1 -b .param-expansion
+%patch146 -p1 -b .pipeline-pgrp
+%patch147 -p1 -b .cd-e
+%patch148 -p1 -b .leak-compound
+%patch149 -p1 -b .cve-2016-0634
+%patch150 -p1 -b .cve-2016-7543
+%patch151 -p1 -b .cve-2016-9401
 
 echo %{version} > _distribution
 echo %{release} > _patchlevel
@@ -482,9 +510,37 @@ end
 #%doc doc/*.ps doc/*.0 doc/*.html doc/article.txt
 
 %changelog
+* Tue Mar 07 2017 Kamil Dudka <kdudka@redhat.com - 4.2.46-28
+- CVE-2016-9401 - Fix crash when '-' is passed as second sign to popd
+  Resolves: #1429838
+
+* Fri Feb 24 2017 Kamil Dudka <kdudka@redhat.com - 4.2.46-27
+- CVE-2016-7543: Fix for arbitrary code execution via SHELLOPTS+PS4 variables
+  Resolves: #1426026
+
+* Thu Feb 09 2017 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-26
+- CVE-2016-0634: Fix for arbitrary code execution via malicious hostname
+  Resolves: #1379237
+
+* Thu Feb 09 2017 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-25
+- Plug a leak related to compound assignments
+  Resolves: #1264101
+
+* Thu Feb 09 2017 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-24
+- Recognize cd -e
+  Resolves: #1267478 
+
+* Thu Feb 09 2017 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-23
+- Add a condition before setting pipeline_pgrp to shell_pgrp
+  Resolves: #1377496
+
+* Thu Feb 09 2017 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-22
+- Avoid crash in parameter expansion while expanding long strings
+  Resolves: #1403255
+
 * Wed Oct 12 2016 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-21
 - Fix a crash in trap signal handling
-  Resolves: #1384521
+  Resolves: #1372806
 
 * Tue Jul 12 2016 Siteshwar Vashisht <svashisht@redhat.com> - 4.2.46-20
 - Fix a crash when lastpipe mode is enabled
