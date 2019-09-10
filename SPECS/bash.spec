@@ -7,7 +7,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -94,6 +94,10 @@ Patch130: bash-4.5-test-modification-time.patch
 Patch131: bash-4.4-case-in-command-subst.patch
 
 Patch132: bash-4.4-coverity.patch
+
+# 1727952 -  Parsing commands break when using $$ in command substitution $(..)
+# https://lists.gnu.org/archive/html/bug-bash/2017-01/msg00065.html
+Patch134: bash-5.0-shellpid-subshell.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -318,6 +322,10 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Wed Jul 10 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-8
+- Fix `$$` expansion in subshell
+  Resolves: #1727952
+
 * Mon Jan 14 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-7
 - Bump version number
   Resolves: #1650059
