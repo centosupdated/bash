@@ -7,7 +7,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 8%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -95,6 +95,10 @@ Patch131: bash-4.4-case-in-command-subst.patch
 
 Patch132: bash-4.4-coverity.patch
 
+# 1687835 - [RFE] Add a runtime option to enable history logging to syslog
+# This should be dropped while rebasing to bash-5.0
+Patch133: bash-5.0-syslog-history.patch
+
 # 1727952 -  Parsing commands break when using $$ in command substitution $(..)
 # https://lists.gnu.org/archive/html/bug-bash/2017-01/msg00065.html
 Patch134: bash-5.0-shellpid-subshell.patch
@@ -143,7 +147,7 @@ autoconf
 # Recycles pids is neccessary. When bash's last fork's pid was X
 # and new fork's pid is also X, bash has to wait for this same pid.
 # Without Recycles pids bash will not wait.
-make "CPPFLAGS=-D_GNU_SOURCE -DRECYCLES_PIDS -DDEFAULT_PATH_VALUE='\"/usr/local/bin:/usr/bin\"' `getconf LFS_CFLAGS`" %{?_smp_mflags}
+make "CPPFLAGS=-D_GNU_SOURCE -DRECYCLES_PIDS -DDEFAULT_PATH_VALUE='\"/usr/local/bin:/usr/bin\"' `getconf LFS_CFLAGS` -DSYSLOG_HISTORY" %{?_smp_mflags}
 
 %install
 if [ -e autoconf ]; then
@@ -322,9 +326,17 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
-* Wed Jul 10 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-8
+* Thu Aug 22 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-10
+- Fix runtime option to enable history logging to syslog
+  Related: #1687835
+
+* Wed Jul 10 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-9
 - Fix `$$` expansion in subshell
   Resolves: #1727952
+
+* Mon May 27 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-8
+- Add a runtime option to enable history logging to syslog
+  Resolves: #1687835
 
 * Mon Jan 14 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-7
 - Bump version number
