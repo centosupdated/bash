@@ -7,7 +7,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 10%{?dist}
+Release: 12%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -102,6 +102,10 @@ Patch133: bash-5.0-syslog-history.patch
 # 1727952 -  Parsing commands break when using $$ in command substitution $(..)
 # https://lists.gnu.org/archive/html/bug-bash/2017-01/msg00065.html
 Patch134: bash-5.0-shellpid-subshell.patch
+
+# 1793943 - CVE-2019-18276: when effective UID is not equal to its real UID the saved UID is
+# not dropped
+Patch135: bash-5.0-cve-2019-18276.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -326,6 +330,14 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Mon Jun 22 2020 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-12
+- Avoid duplicating user path entries
+  Resolves: #1667008
+
+* Mon Jun 22 2020 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-11
+- Drop saved UID when effective UID is not equal to its real UID
+  Resolves: #1793943
+
 * Thu Aug 22 2019 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.19-10
 - Fix runtime option to enable history logging to syslog
   Related: #1687835
