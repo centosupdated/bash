@@ -7,7 +7,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -114,6 +114,9 @@ Patch137: bash-5.0-bgp-resize.patch
 
 # 1794884 - HISTTIMEFORMAT causes Segmentation fault under certain conditions
 Patch138: bash-5.0-histtimeformat-segfault.patch
+
+#2062291 - Segfault in 'buffered_getchar()' function in bash
+Patch139: bash-4.4-fix-buffered_getchar-crash.patch
 
 BuildRequires: texinfo bison
 BuildRequires: ncurses-devel
@@ -338,6 +341,10 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Tue Apr 05 2022 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.20-4
+- Fix a crash in buffered_getchar() function
+  Resolves: #2062291
+
 * Thu Sep 30 2021 Siteshwar Vashisht <svashisht@redhat.com> - 4.4.20-3
 - Bump version number
   Resolves: #2004189
