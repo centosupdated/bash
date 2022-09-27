@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -86,6 +86,9 @@ Patch127: bash-4.4-no-loadable-builtins.patch
 # 2020519 - [Regression] Add a runtime option to enable history logging to syslog
 # This option is undocumented in upstream and is documented by this patch
 Patch128: bash-5.0-syslog-history.patch
+
+# 2115206 - String matching behaves differently on aarch64
+Patch129: bash-5.1-mbrtowc.patch
 
 BuildRequires:  gcc
 BuildRequires: texinfo bison
@@ -318,6 +321,10 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Mon Aug 08 2022 Siteshwar Vashisht <svashisht@redhat.com> - 5.1.8-5
+- Fix an off by one error while calling mbrtowc()
+  Resolves: #2115206
+
 * Fri Nov 05 2021 Siteshwar Vashisht <svashisht@redhat.com> - 5.1.8-4
 - Fix runtime option to enable history logging to syslog
   Resolves: #2020519
