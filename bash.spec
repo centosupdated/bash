@@ -334,7 +334,7 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
-* Mon May 23 2023 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 5.1.8-6.1
+* Wed May 24 2023 Raymond Colebaugh <raymondcolebaugh@gmail.com> - 5.1.8-6.1
 - Add SSH session ID to bash syslog logging
 - Configure bash to log the commands to authpriv
 
