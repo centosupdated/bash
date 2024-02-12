@@ -6,7 +6,7 @@
 Version: %{baseversion}%{patchleveltag}
 Name: bash
 Summary: The GNU Bourne Again shell
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv3+
 Url: https://www.gnu.org/software/bash
 Source0: https://ftp.gnu.org/gnu/bash/bash-%{baseversion}.tar.gz
@@ -93,6 +93,9 @@ Patch130: bash-5.2-check-xform.patch
 
 # Enable audit logs
 Patch131: bash-4.3-audit.patch
+
+# Fix an issue with adding newline in bracketed paste mode
+Patch132: bash-5.2-add-newline.patch
 
 BuildRequires:  gcc
 BuildRequires: texinfo bison
@@ -326,6 +329,10 @@ end
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Mon Feb 12 2024 Siteshwar Vashisht <svashisht@redhat.com> - 5.1.8-8
+- Fix an issue with adding newline in bracketed paste mode
+  Resolves: #2168963
+
 * Wed Jan 24 2024 Siteshwar Vashisht <svashisht@redhat.com> - 5.1.8-7
 - Restore audit logs in bash-4.3 or newer versions
   Resolves: RHEL-22619
