@@ -1,0 +1,23 @@
+summary: Run internal bash tests
+discover:
+    - name: Internal bash gating tests (dash)
+      how: fmf
+      url: git://pkgs.devel.redhat.com/tests/dash
+      filter: 'tag: CI-Tier-1 & component: bash'
+    - name: Internal bash gating tests (bash)
+      how: fmf
+      url: git://pkgs.devel.redhat.com/tests/bash
+      filter: 'tag: CI-Tier-1 & component: bash'
+    - name: Internal bash gating tests (ksh)
+      how: fmf
+      url: git://pkgs.devel.redhat.com/tests/ksh
+      filter: 'tag: CI-Tier-1 & component: bash'
+    - name: Internal bash gating tests (zsh)
+      how: fmf
+      url: git://pkgs.devel.redhat.com/tests/zsh
+      filter: 'tag: CI-Tier-1 & component: bash'
+execute:
+    how: tmt
+adjust:
+    enabled: false
+    when: distro == centos-stream or distro == fedora
